@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow Companion · Practice room</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#183b37;font:16px/1.55 system-ui,sans-serif}button,select,textarea{font:inherit;color:inherit}button,a,select{cursor:pointer}button{background:white;border:1px solid #d2ddd7;border-radius:10px;padding:11px 16px;font-weight:600}button:hover{border-color:#128674;background:#effbf5}a{color:inherit;text-underline-offset:4px}:focus-visible{outline:3px solid #df8a32;outline-offset:3px}header{background:#103c36;color:white}header>div,main,footer{width:min(1160px,92%);margin:auto}header>div,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header>div{padding:17px 0}header button,.primary{background:#ceef99;color:#103c36;border:0}.primary:hover,header button:hover{background:#b6e678}.brand{font-size:19px;font-weight:750;letter-spacing:-.5px}.logo{display:inline-block;vertical-align:middle;margin-right:9px}small,.meta,footer{font-size:13px}.tag{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;font-weight:750;color:#39736a}h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4vw,46px);letter-spacing:-1.7px;line-height:1.2;margin:6px 0 10px}h2{font-size:23px;line-height:1.25;letter-spacing:-.6px}h3{font-size:17px}main{padding:32px 0 20px}.muted,footer{color:#547069}nav{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:23px 0}nav button{text-align:left;padding:14px;font-size:14px}nav span{display:block;font-size:12px;font-weight:500;opacity:.85}nav button[aria-pressed=true]{background:#155a50;color:white;border-color:#155a50}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}article,aside,dialog{padding:25px;border-radius:18px;border:1px solid #dce4dc;background:white;min-width:0}aside{background:#e2f2eb;border-color:#cde4d8}hr{border:0;border-top:1px solid #dfe7e1;margin:20px 0}.pill{border-radius:20px;background:#fff2d6;color:#825916;padding:5px 12px;font-size:12px;font-weight:650}dl{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}dt{font-size:13px;color:#547069}dd{margin:4px 0 0;padding:10px;background:#f5f7f5;border-radius:8px;font-weight:600;font-size:15px}#story{font-size:18px;margin:20px 0}details{margin-top:18px}summary{cursor:pointer;font-weight:650;color:#146456}details p{margin-top:8px}.chat{background:white;padding:17px;border-radius:4px 14px 14px;margin:17px 0}#choices button{display:block;width:100%;text-align:left;margin:9px 0;padding:11px 14px;font-size:15px}#choices .bad{background:#fff2dc;border-color:#c78538}#choices .ok{background:#ceef99;border-color:#559458}#feedback{font-size:15px;margin:12px 0}#next{background:#155a50;color:white}footer{padding:0 0 25px}dialog{width:min(540px,94%);color:inherit}dialog::backdrop{background:#0c302dbb}textarea{width:100%;margin:17px 0;padding:12px;border:1px solid #acbeb8;border-radius:8px;font-size:14px}select{background:white;border:1px solid #c9ddd4;border-radius:8px;padding:6px;font-size:14px}progress{accent-color:#167362;width:110px;vertical-align:middle;margin-right:8px}button:disabled{cursor:default;opacity:.75}button.ok:disabled{opacity:1}
+@media(max-width:850px){.grid{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,1fr)}nav button:last-child{grid-column:span 2}nav button{padding:10px}article,aside{padding:18px}main{padding-top:20px}header button{font-size:13px;padding:9px}.brand{font-size:16px}dl{gap:10px}header a{display:none}}
+</style>
+<header><div><div class="brand"><svg class="logo" width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path fill="#ceef99" d="M1 1h30L21 11H1zm0 13h19L10 24H1zm0 13h9l-9 5z"/></svg>Flow Companion</div><div class="row"><a href="https://github.com/haydn-stack/flow-companion">GitHub</a><button id="admin">Ask my admin ↗</button></div></div></header>
+<main><div class="row"><span class="tag">Haydn / Playground</span><small><progress id="bar" aria-label="Lessons completed" max="5" value="0"></progress><span id="score">0 of 5 complete</span></small></div>
+<h1>Learn Frappe by doing.</h1><p class="muted">Choose a role and practise a real decision at Sample Works, a fictional lamp factory.</p>
+<nav id="roles" aria-label="Practice roles"></nav>
+<div class="grid"><article><div class="row"><span class="tag" id="app"></span><span class="pill">Practice only</span></div>
+<p id="story"></p><hr><h2 id="doc"></h2><dl id="fields"></dl><details id="more"><summary>Explain these fields</summary><p id="help"></p></details></article>
+<aside><div class="row"><h3>✦ Your guide</h3><select id="lang" aria-label="Guide language"><option>English</option><option>हिन्दी</option><option>Hinglish</option></select></div>
+<div id="guide" class="chat"></div><h3 id="question"></h3><div id="choices"></div><div role="status" id="feedback"></div><button hidden id="next"></button></aside></div>
+<p class="meta muted" style="margin-top:16px">Scripted lessons with simulated screens. No AI calls, ERP connection or saved records. Progress resets on reload.</p></main>
+<footer><span>Independent community project by Haydn · MIT</span><a href="https://github.com/haydn-stack/flow-companion/blob/main/skills/flow-companion/SKILL.md">Try the skill in Flow ↗</a><a href="https://github.com/haydn-stack/flow-companion/issues/new/choose">Suggest a lesson ↗</a></footer>
+<dialog id="request"><div class="row"><h2>Ask for a trial</h2><button id="close" aria-label="Close">×</button></div><p>Copy this note into your company’s usual support channel. Nothing is sent automatically.</p>
+<textarea id="note" rows="10" readonly aria-label="Message for your administrator">Hi, could we try Haydn Flow Companion on a test site? It offers beginner lessons for Frappe users. The current preview is an MIT-licensed teaching skill. Please check our Flow version, model provider and data policy, then try it with fictional data, a read-only account and tools disabled. The public playground uses scripted examples and needs no ERP access.
+
+https://github.com/haydn-stack/flow-companion</textarea><button id="copy" class="primary">Copy request</button><span id="status" role="status"></span></dialog>
+<script>
+const lessons=[
+['HR intern','Frappe HR','Leave Application','You want Friday off. Your manager has not approved the request yet.',
+['Leave Type','Casual Leave','Balance','2 days','Requested','1 working day','Status','Draft'],
+'Leave Type tells HR which allowance to use. Balance shows available days. Status tells you where the request stands.',
+['A draft is like a letter still on your desk. Check the date and leave type before requesting approval.','Draft यानी आवेदन अभी लिखा है। मंज़ूरी माँगने से पहले तारीख और छुट्टी का प्रकार जाँचें।','Draft matlab application abhi likhi hai. Approval maangne se pehle date aur leave type check karo.'],
+'Can you assume Friday is approved?',['Yes, I have two days left','No, check the approval status first','Yes, I saved a draft'],1,
+'Balance and approval are different. Follow your company’s leave process and wait for confirmation.'],
+['Entrepreneur','ERPNext · Manufacturing','Bill of Materials','A customer wants five lamps. You need to plan the screws before promising delivery.',
+['Output','1 lamp','Component','M4 screw','Quantity per lamp','4 pcs','Available stock','Unknown'],
+'Output is what one recipe makes. Component is an ingredient. Multiply its quantity by the number of batches.',
+['A Bill of Materials (BOM) is a recipe. Multiply five lamps by four screws. Then check the shelf separately.','BOM एक रेसिपी है। पाँच लैंप के लिए हर लैंप के चार स्क्रू जोड़ें। गोदाम का स्टॉक अलग जाँचें।','BOM ek recipe hai. Paanch lamps ke liye har lamp ke chaar screws gino. Stock alag se check karo.'],
+'What can you safely conclude?',['20 screws are in stock','Order 20 more screws now','We need 20 screws. Check stock first.'],2,
+'5 × 4 = 20 screws required. If 12 are free to use, the shortage is 8.'],
+['Storekeeper','ERPNext · Stock','Purchase Receipt','Two sealed boxes of bulbs arrive. The shelf count uses individual bulbs.',
+['Purchase UOM','Box','Received','2 boxes','Conversion Factor','12 bulbs / box','Stock UOM','Piece'],
+'UOM means unit of measure. The conversion factor tells you how many stock units make one purchase unit.',
+['Think of a dozen eggs. Boxes are the packaging. Stock UOM tells you how the warehouse counts the contents.','डिब्बे पैकिंग हैं। Stock UOM बताता है कि गोदाम में गिनती किस इकाई में होती है। हर डिब्बे में 12 बल्ब हैं।','Box sirf packing hai. Stock UOM batata hai ki godaam mein kis unit mein ginte hain. Har box mein 12 bulbs hain.'],
+'How many pieces did you receive?',['24 pieces','2 pieces','12 pieces'],0,
+'2 boxes × 12 = 24 pieces. Verify the conversion before posting a receipt.'],
+['Sales executive','Frappe CRM','Lead','A retailer asks for a catalogue. They have yet to confirm a product, quantity or price.',
+['Source','Trade fair','Interest','Desk lamps','Request','Catalogue','Order','None'],
+'Source records how you met. Interest records what caught their attention. Neither is a commitment to buy.',
+['A Lead is someone who might buy. A Deal tracks a potential sale. An enquiry alone is no order.','Lead संभावित ग्राहक है। Deal में बिक्री की संभावना दर्ज होती है। कैटलॉग माँगना पक्का ऑर्डर नहीं है।','Lead ek possible customer hai. Deal mein sale ki possibility track hoti hai. Catalogue maangna order nahi hai.'],
+'What is the sensible next step?',['Mark the deal won','Prepare an invoice','Ask what they need and plan a follow-up'],2,
+'Qualify their needs first. Use your team’s criteria to decide when to open a Deal.'],
+['Purchase executive','ERPNext · Buying','Import review','An item import stopped at row 8. The supplier file contains 12 unique item codes.',
+['Rows 1–6','Verified saved','Rows 7–8','Unknown','Rows 9–12','Unattempted','Unique key','Item Code'],
+'Verified saved means a matching record was checked. Unknown means the status is uncertain even if a row appeared on screen.',
+['Treat the import like a checklist. Match each Item Code with saved records before deciding what remains.','पहले हर Item Code को सहेजे गए रिकॉर्ड से मिलाएँ। जिनकी स्थिति साफ़ नहीं है, उन्हें दोबारा न डालें।','Har Item Code ko saved records se match karo. Jab tak status clear na ho, dobara import mat karo.'],
+'How do you avoid duplicate items?',['Skip 1–6, verify 7–8 and check remaining codes before retrying','Restart from row 1','Assume row 8 saved and start at 9'],0,
+'Keep verified records. Resolve uncertain rows, then prepare only confirmed missing items. Review validation errors before any retry.']
+];
+const $=id=>document.getElementById(id),done=new Set();
+let current=0;
+function language(){const l=$('lang');$('guide').textContent=lessons[current][6][l.selectedIndex];$('guide').lang=['en','hi','hi-Latn'][l.selectedIndex]}
+function render(i){
+current=i;const [role,app,doc,story,fields,help,,q,choices,answer,reason]=lessons[i];
+$('roles').replaceChildren();lessons.forEach(([name,product],j)=>{
+const b=document.createElement('button');b.textContent=(done.has(j)?'✓ ':'')+name;
+const s=document.createElement('span');s.textContent=product;b.append(s);b.setAttribute('aria-pressed',i===j);b.onclick=()=>{render(j);$('roles').children[j].focus()};$('roles').append(b)});
+for(const [id,v] of Object.entries({app,doc,story,help,question:q}))$(id).textContent=v;
+$('fields').innerHTML=fields.map((v,j)=>j%2?'':`<div><dt>${v}</dt><dd>${fields[j+1]}</dd></div>`).join('');
+$('more').open=false;language();$('choices').replaceChildren();
+$('score').textContent=done.size+' of 5 complete';$('bar').value=done.size;
+$('feedback').textContent=done.has(i)?'Correct. '+reason:'';
+$('next').hidden=!done.has(i);$('next').textContent=done.size===5?'All five complete · Practise again':'Next lesson →';
+choices.forEach((v,j)=>{const b=document.createElement('button');b.textContent=v;b.disabled=done.has(i);
+if(b.disabled&&j===answer)b.className='ok';
+b.onclick=()=>{if(j===answer){done.add(i);render(i);$('next').focus()}else{b.className='bad';$('feedback').textContent='Try again. '+help}};$('choices').append(b)})
+}
+$('next').onclick=()=>{if(done.size===5)done.clear();render(lessons.findIndex((_,j)=>!done.has(j)));$('roles').children[current].focus()};
+$('lang').onchange=language;$('admin').onclick=()=>{$('status').textContent='';$('request').showModal()};$('close').onclick=()=>$('request').close();
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('note').value);$('status').textContent=' Copied'}catch{$('note').select();$('status').textContent=' Selected. Use your device’s Copy command.'}};
+render(0)
+</script></html>
