@@ -1,4 +1,4 @@
-# Haydn Flow Companion
+# Flow Companion
 
 **Learn Frappe one everyday question at a time.** An independent community project for people who know their business and are learning the software.
 
@@ -36,4 +36,4 @@ Our first question is whether a beginner can get a useful explanation on an 8 GB
 
 [Contribute a lesson or result](CONTRIBUTING.md). First priorities are beginner comprehension, low-memory measurements and reliable handovers across interruptions. We welcome examples from other Frappe apps. Compatibility is evaluated per app and version.
 
-Independent project by Haydn and community contributors. Frappe has not endorsed this project. [MIT licence](LICENSE).
+Independent project by community contributors. Frappe has not endorsed this project. [MIT licence](LICENSE).
