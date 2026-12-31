@@ -1,6 +1,27 @@
 # Flow Companion
 
-**Learn Frappe one everyday question at a time.** An independent community project for people who know their business and are learning the software.
+**Learn Frappe and work with records through conversation.** Flow Companion is an independent community project that aims to explain the software in everyday language and to help people create, read, update and delete records (CRUD) within their existing Frappe permissions.
+
+**Available today** — The [alpha release](https://github.com/haydn-stack/flow-companion/releases/tag/v0.2.0-alpha.1) includes a teaching tool with fictional examples. Companion's CRUD tools are still in development. The examples below describe the planned chat experience.
+
+## Working with records (CRUD)
+
+| Operation | What you could ask in Flow | What Companion should do |
+| --- | --- | --- |
+| **Create** | “Create a lead for Bright Lamps.” | Check for duplicates, preview the new lead and ask for approval before saving. |
+| **Read** | “How do we count this bulb in stock?” | Check access to the Item and explain its configured Stock UOM without guessing from the packaging. |
+| **Update** | “Change this lead’s status to Contacted.” | Check that the status is valid, show the old and new values, then verify the approved change. |
+| **Delete** | “Delete the duplicate test ticket.” | Identify the exact ticket, check delete permission and request explicit confirmation. Stop if the target is ambiguous. |
+
+**Approval never grants extra access.** A salesperson who can edit a ticket may still lack permission to delete it. If a connection drops after saving, Companion should check what was saved before retrying.
+
+### What we tested
+
+In a disposable Frappe site, five fictional users exercised access checks for ERPNext Items and CRM Leads. We tested all four CRUD operations on a synthetic ticket type, including denied actions, expired or reused approvals, revoked roles and simulated retries after a lost response.
+
+The lab replayed model proposals against known test cases. Live chat execution, persistent recovery and changes to real business records remain unverified.
+
+## Learning by example
 
 > **I bought 100 screws. Why are there only 80 on the shelf?**
 >
