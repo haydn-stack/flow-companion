@@ -6,7 +6,7 @@
 @media(max-width:850px){.grid{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,1fr)}nav button:last-child{grid-column:span 2}nav button{padding:10px}article,aside{padding:18px}main{padding-top:20px}header button{font-size:13px;padding:9px}.brand{font-size:16px}dl{gap:10px}header a{display:none}}
 </style>
 <header><div><div class="brand"><svg class="logo" width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path fill="#ceef99" d="M1 1h30L21 11H1zm0 13h19L10 24H1zm0 13h9l-9 5z"/></svg>Flow Companion</div><div class="row"><a href="https://github.com/haydn-stack/flow-companion">GitHub</a><button id="admin">Ask my admin ↗</button></div></div></header>
-<main><div class="row"><span class="tag">Haydn / Playground</span><small><progress id="bar" aria-label="Lessons completed" max="5" value="0"></progress><span id="score">0 of 5 complete</span></small></div>
+<main><div class="row"><span class="tag">Interactive playground</span><small><progress id="bar" aria-label="Lessons completed" max="5" value="0"></progress><span id="score">0 of 5 complete</span></small></div>
 <h1>Learn Frappe by doing.</h1><p class="muted">Choose a role and practise a real decision at Sample Works, a fictional lamp factory.</p>
 <nav id="roles" aria-label="Practice roles"></nav>
 <div class="grid"><article><div class="row"><span class="tag" id="app"></span><span class="pill">Practice only</span></div>
@@ -14,9 +14,9 @@
 <aside><div class="row"><h3>✦ Your guide</h3><select id="lang" aria-label="Guide language"><option>English</option><option>हिन्दी</option><option>Hinglish</option></select></div>
 <div id="guide" class="chat"></div><h3 id="question"></h3><div id="choices"></div><div role="status" id="feedback"></div><button hidden id="next"></button></aside></div>
 <p class="meta muted" style="margin-top:16px">Scripted lessons with simulated screens. No AI calls, ERP connection or saved records. Progress resets on reload.</p></main>
-<footer><span>Independent community project by Haydn · MIT</span><a href="https://github.com/haydn-stack/flow-companion/blob/main/skills/flow-companion/SKILL.md">Try the skill in Flow ↗</a><a href="https://github.com/haydn-stack/flow-companion/issues/new/choose">Suggest a lesson ↗</a></footer>
+<footer><span>Independent community project · MIT</span><a href="https://github.com/haydn-stack/flow-companion/blob/main/skills/flow-companion/SKILL.md">Try the skill in Flow ↗</a><a href="https://github.com/haydn-stack/flow-companion/issues/new/choose">Suggest a lesson ↗</a></footer>
 <dialog id="request"><div class="row"><h2>Ask for a trial</h2><button id="close" aria-label="Close">×</button></div><p>Copy this note into your company’s usual support channel. Nothing is sent automatically.</p>
-<textarea id="note" rows="10" readonly aria-label="Message for your administrator">Hi, could we try Haydn Flow Companion on a test site? It offers beginner lessons for Frappe users. The current preview is an MIT-licensed teaching skill. Please check our Flow version, model provider and data policy, then try it with fictional data, a read-only account and tools disabled. The public playground uses scripted examples and needs no ERP access.
+<textarea id="note" rows="10" readonly aria-label="Message for your administrator">Hi, could we try Flow Companion on a test site? It offers beginner lessons for Frappe users. The current preview is an MIT-licensed teaching skill. Please check our Flow version, model provider and data policy, then try it with fictional data, a read-only account and tools disabled. The public playground uses scripted examples and needs no ERP access.
 
 https://github.com/haydn-stack/flow-companion</textarea><button id="copy" class="primary">Copy request</button><span id="status" role="status"></span></dialog>
 <script>
